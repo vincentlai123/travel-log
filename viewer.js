@@ -92,7 +92,13 @@ function row(entry) {
   const location = [entry.縣市, entry.地點].filter(Boolean).join(" ");
   const extra = node("small",[entry.縣市,entry.子類].filter(Boolean).join(" · "));
   extra.className = "town-mobile";
-  cell.append(link,extra);
+  cell.append(link);
+  if (asText(entry.特色)) {
+    const summary = node("p", entry.特色);
+    summary.className = "place-summary";
+    cell.append(summary);
+  }
+  cell.append(extra);
   tr.append(cell);
   for (const [cls,text] of [["category",entry.類別],["region",location || zoneOf(entry)],["type",entry.子類]]) {
     const td = node("td",text || "—");
@@ -117,6 +123,7 @@ function detail(entry) {
   byId("detail-kind").textContent = [entry.類別,entry.子類].filter(Boolean).join(" · ");
   byId("detail-title").textContent = entry.名稱;
   const fields = [
+    ["特色",entry.特色],
     ["地區",[zoneOf(entry),entry.縣市,entry.地點].filter(Boolean).join(" · ")],
     ["地址",entry.地址],["電話",entry.電話],["營業時間",entry.營業時間],
     ["專題",tags(entry).join("、")],["備註",entry.備註],["資料來源",entry.來源],["加入日期",entry.加入日期],["編號",entry.id]
