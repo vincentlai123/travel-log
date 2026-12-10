@@ -1,6 +1,12 @@
 # Vincent 旅遊日誌
 
-公開唯讀網站 https://vincentlai123.github.io/travel-log/ 由 Codex 獨立維護。Vincent 在 2026-11-28 明確授權將新舊收藏公開為免密碼清單。正式資料是 GitHub `vincentlai123/travel-log` 的 `main:places.json`。舊資料夾或指南提及的 Windows 加解密及 Grok 同步流程已停用。訪客只有閱讀功能。
+Codex 與 Grok Bot 共用 GitHub `vincentlai123/travel-log` 的 `main:places.json`。正式清單 https://vincentlai123.github.io/travel-log/ 對訪客公開唯讀。Vincent 已授權公開新舊收藏（2026-11-28），並於 2026-12-10 指定兩個 AI 採用同一份清單。寫入使用各自經 Vincent 授權的 GitHub 連線。
+
+## 跨 AI 和手機協作
+
+- 不論從哪邊收到備忘，先讀 GitHub 最新資料。查詢「我在某地」也使用同一份資料。兩端都回傳正式清單的搜尋連結。
+- 在 Grok Bot「吃喝玩樂」中，將本檔連結設為固定作業說明。原本的 Grok Page 可提供正式清單連結，或在每次開啟時讀取 [同一份公開資料](https://vincentlai123.github.io/travel-log/places.json)。舊頁有獨立收藏時先逐筆比對店名、分店、地址及電話，有差異先保留，避免用舊快照覆寫。
+- 日常新增沿用下列流程。若某個 AI 只有讀取權限，回報實際狀態，並提供該端的 GitHub 連線入口。只有回讀正式分支且找到本次變更，才回報寫入成功。
 
 ## 收到「備忘 吃」或其他分類的備忘
 
