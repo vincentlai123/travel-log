@@ -1,7 +1,13 @@
 # 旅遊日誌使用指南
 
-打開 https://vincentlai123.github.io/travel-log/ 即可用手機或電腦查詢收藏。點店名可查看地址、電話、營業時間和來源。輸入店名、地名或料理名稱可搜尋，也能按分類、地區、專題篩選。
+用手機或電腦開啟 https://vincentlai123.github.io/travel-log/ 即可看正式清單。點店名可看地址、電話、營業時間和來源，也可按地區、分類及專題篩選。
 
-在 Codex 的「VINCENT旅遊日誌」說「備忘 吃」，加上店名、照片或文章網址。Codex 查證、查重後，透過 GitHub 在雲端更新 `places.json`。網站在開啟時、切回分頁時和前景定期重新載入。既有同分店只補充一筆。
+在 Codex「VINCENT旅遊日誌」或已接好 GitHub 的 Grok Bot「吃喝玩樂」說「備忘 吃」，再貼店名、照片或網址。兩邊都查證店家、核對重複資料，並寫入 GitHub `vincentlai123/travel-log` 的 `main:places.json`。回到已開啟的正式清單分頁時，網站會重新載入。
 
-Vincent 已在 2026-11-28 將新舊收藏改為公開唯讀。正式網站、資料與寫入流程詳見 [作業說明](AGENTS.md)。此版本取代 Windows 加解密流程與雙介面同步方式。
+## 將 Grok Bot 接上清單
+
+在原本的「吃喝玩樂」Bot 設定以下固定指示：
+
+> 收到「備忘」時，讀取 https://github.com/vincentlai123/travel-log/blob/main/AGENTS.md ，依說明更新同一個儲存庫的 main 分支 places.json。查詢與推薦也讀同一份最新資料。完成後回覆正式清單的店家搜尋連結。原本的 Grok 旅遊頁面請連到正式清單，或改成直接讀取正式清單的 places.json。保留既有權限及尚未合併的收藏。
+
+若 Bot 尚未連接 GitHub，可在該 Bot 開啟 [GitHub 連接器](https://x.ai/bot/plugin/48677658)，讓它能更新這個儲存庫的內容。兩端各用自己的連線。首次接上後，在 Grok 新增一筆真實收藏，再從正式清單核對店名；也可請 Grok 重新讀取 Codex 新增的店名驗證另一方向。詳見[共同作業說明](AGENTS.md)。
