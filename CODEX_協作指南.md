@@ -4,7 +4,11 @@
 
 在 Codex「VINCENT旅遊日誌」或已接好 GitHub 的 Grok Bot「吃喝玩樂」說「備忘 吃」，再貼店名、照片或網址。兩邊都查證店家、核對重複資料，並寫入 GitHub `vincentlai123/travel-log` 的 `main:places.json`。回到已開啟的正式清單分頁時，網站會重新載入。
 
-## 將 Grok Bot 接上清單
+## 原本的 Grok Bot「吃喝玩樂」
+
+這個 Bot 已在 2026-12-06 更新[第 80 筆收藏](https://github.com/vincentlai123/travel-log/commit/0950fcb6856c75b5e2621a177adb958f20d2eedb)，也備份過當時的 122 筆。繼續使用原 Bot 既有的 GitHub 連線。遇到筆數不同，先開正式清單核對，再檢查另一個頁面是否仍在顯示舊版本。
+
+## 其他 Bot 首次設定
 
 在原本的「吃喝玩樂」Bot 設定以下固定指示：
 
