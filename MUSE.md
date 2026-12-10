@@ -17,3 +17,4 @@ Vincent 在 Codex、Grok Bot 或 Meta Muse 說「備忘 吃」，都要存進同
 1. Vincent 給店名後，自行查證分店、招牌、地址與來源，寫一句能直接顯示在清單上的「特色」，再依共同作業說明補齊詳情。
 2. 讀最新資料、查重，依剛讀到的檔案版本寫回 `main:places.json`。若另一個 AI 先更新，重讀後合併。已有同筆收藏就保留原編號。
 3. 寫入後從 GitHub 重讀並核對 id 與店名，再回覆店家特色、該次 GitHub 提交連結，以及[正式清單](https://vincentlai123.github.io/travel-log/)的店家搜尋連結。第一次收到這些結果，Vincent 就能核對 Muse 寫入的是三方共用的收藏。
+2026-12-10：Meta Muse 已透過 GitHub 連接器讀取正式收藏，並更新本指南驗證寫入。
