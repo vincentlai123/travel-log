@@ -59,3 +59,9 @@ a{color:var(--accent)}
 #install{display:inline-block;margin-top:16px;border:1px solid #526354;border-radius:999px;background:var(--accent);color:#172216;padding:8px 18px;min-height:44px;font-weight:650}
 #install-hint{color:var(--soft);margin-top:14px;font-size:.92rem}
 @media(display-mode:standalone){.shell{padding-top:max(28px,env(safe-area-inset-top))}}
+
+#statuses{margin-top:8px}
+.status-badge{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:650;vertical-align:middle}
+.status-badge.want{background:#f1ca91;color:#3a2a12}
+.status-badge.done{background:var(--accent);color:#172216}
+.status-action.active{background:var(--accent);color:#172216;border-color:var(--accent);font-weight:700}

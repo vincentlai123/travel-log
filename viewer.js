@@ -63,15 +63,40 @@ function validate(data) {
   return data.entries.slice().sort((a,b) => b.id-a.id);
 }
 
-let entries = null, category = "全部", openId = null, busy = false, lastSnapshot = null;
+let entries = null, category = "全部", statusFilter = "全部狀態", openId = null, busy = false, lastSnapshot = null;
+const STATUSES = ["全部狀態", "想去", "去過", "未標記"];
+const STATUS_KEY = "tl-status-v1";
+let statusMap = {};
+try { statusMap = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}") || {}; } catch { statusMap = {}; }
+const statusOf = entry => statusMap[String(entry.id)] || "";
+function setStatus(entry, value) {
+  if (statusOf(entry) === value) delete statusMap[String(entry.id)];
+  else statusMap[String(entry.id)] = value;
+  try { localStorage.setItem(STATUS_KEY, JSON.stringify(statusMap)); } catch { /* 儲存失敗不影響瀏覽 */ }
+  renderStatuses(); renderList();
+  if (openId === entry.id) detail(entry);
+}
 let clearedLegacyPassword = false;
-const cats = byId("categories"), zone = byId("zone"), topic = byId("topic"), query = byId("query");
+const cats = byId("categories"), statuses = byId("statuses"), zone = byId("zone"), topic = byId("topic"), query = byId("query");
 const dialog = byId("detail"), alertBox = byId("alert");
 const startingQuery = new URLSearchParams(location.search).get("q");
 if (startingQuery) query.value = startingQuery;
 addOptions(zone,ZONES);
 addOptions(topic,["全部專題","麵類","美國運通"]);
 
+function renderStatuses() {
+  statuses.replaceChildren(...STATUSES.map(name => {
+    const button = node("button",name);
+    button.type = "button";
+    button.dataset.status = name;
+    button.setAttribute("aria-pressed", String(statusFilter === name));
+    const n = name === "全部狀態" ? entries.length
+      : name === "未標記" ? entries.filter(e => !statusOf(e)).length
+      : entries.filter(e => statusOf(e) === name).length;
+    button.append(node("span",n.toLocaleString("zh-TW")));
+    return button;
+  }));
+}
 function renderCategories() {
   cats.replaceChildren(...CATEGORIES.map(name => {
     const button = node("button",name);
@@ -93,6 +118,12 @@ function row(entry) {
   const extra = node("small",[entry.縣市,entry.子類].filter(Boolean).join(" · "));
   extra.className = "town-mobile";
   cell.append(link);
+  const st = statusOf(entry);
+  if (st) {
+    const badge = node("span", st === "想去" ? "★ 想去" : "✓ 去過");
+    badge.className = "status-badge " + (st === "想去" ? "want" : "done");
+    cell.append(badge);
+  }
   if (asText(entry.特色)) {
     const summary = node("p", entry.特色);
     summary.className = "place-summary";
@@ -109,13 +140,13 @@ function row(entry) {
 }
 function renderList() {
   if (entries === null) return;
-  const filtered = entries.filter(e => matches(e,category,zone.value,topic.value,query.value));
-  const narrowed = category !== "全部" || zone.value !== ZONES[0] || topic.value !== "全部專題" || query.value.trim() !== "";
+  const filtered = entries.filter(e => matches(e,category,zone.value,topic.value,query.value) && (statusFilter === "全部狀態" || (statusFilter === "未標記" ? !statusOf(e) : statusOf(e) === statusFilter)));
+  const narrowed = category !== "全部" || statusFilter !== "全部狀態" || zone.value !== ZONES[0] || topic.value !== "全部專題" || query.value.trim() !== "";
   byId("count").textContent = narrowed ? filtered.length+" / "+entries.length+" 筆" : entries.length+" 筆";
   byId("rows").replaceChildren(...filtered.map(row));
   byId("table").hidden = !filtered.length;
   byId("empty").hidden = !!filtered.length;
-  byId("empty").textContent = entries.length ? "找不到符合條件的收藏。" : "目前還沒有收藏。";
+  byId("empty").textContent = entries.length ? (statusFilter === "想去" ? "還沒有標記想去的收藏，點進任一筆就能標記。" : statusFilter === "去過" ? "還沒有標記去過的收藏，點進任一筆就能標記。" : "找不到符合條件的收藏。") : "目前還沒有收藏。";
   byId("reset").hidden = !narrowed;
 }
 function detail(entry) {
@@ -131,6 +162,14 @@ function detail(entry) {
   const dl = node("dl"), actions = node("div");
   actions.className = "actions";
   for(const [k,v] of fields) if(asText(v)) dl.append(node("dt",k),node("dd",asText(v)));
+  for (const value of ["想去","去過"]) {
+    const b = node("button", (value === "想去" ? "★ " : "✓ ") + value);
+    b.type = "button";
+    b.className = "action status-action" + (statusOf(entry) === value ? " active" : "");
+    b.setAttribute("aria-pressed", String(statusOf(entry) === value));
+    b.addEventListener("click", () => setStatus(entry, value));
+    actions.append(b);
+  }
   if(entry.地址 || entry.地點) {
     const address = [entry.名稱,entry.地址 || entry.地點].join(" ");
     actions.append(externalLink("在地圖查看","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address)));
@@ -162,6 +201,7 @@ async function reload() {
       lastSnapshot = raw;
       addOptions(topic,["全部專題",...new Set(["麵類","美國運通",...entries.flatMap(tags)])]);
       renderCategories();
+      renderStatuses();
       renderList();
       if(dialog.open && openId !== null) {
         const record = entries.find(e => e.id === openId);
@@ -194,6 +234,12 @@ cats.addEventListener("click",event => {
   for(const item of cats.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item === b));
   renderList();
 });
+statuses.addEventListener("click",event => {
+  const b = event.target.closest("button[data-status]");
+  if(!b || entries === null) return;
+  statusFilter = b.dataset.status;
+  renderStatuses(); renderList();
+});
 byId("rows").addEventListener("click",event => {
   const b = event.target.closest("button[data-id]");
   if(b) {
@@ -208,8 +254,8 @@ zone.addEventListener("change",renderList);
 topic.addEventListener("change",renderList);
 byId("retry").addEventListener("click",reload);
 byId("reset").addEventListener("click",()=>{
-  category="全部";zone.value=ZONES[0];topic.value="全部專題";query.value="";
-  saveQuery();renderCategories();renderList();query.focus();
+  category="全部";statusFilter="全部狀態";zone.value=ZONES[0];topic.value="全部專題";query.value="";
+  saveQuery();renderCategories();renderStatuses();renderList();query.focus();
 });
 document.addEventListener("visibilitychange",reload);
 window.addEventListener("pageshow",reload);
