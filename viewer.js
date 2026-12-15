@@ -82,7 +82,7 @@ const dialog = byId("detail"), alertBox = byId("alert");
 const startingQuery = new URLSearchParams(location.search).get("q");
 if (startingQuery) query.value = startingQuery;
 addOptions(zone,ZONES);
-addOptions(topic,["全部專題","麵類","美國運通"]);
+addOptions(topic,["全部專題","大稻埕","麵類","美國運通"]);
 
 function renderStatuses() {
   statuses.replaceChildren(...STATUSES.map(name => {
@@ -199,7 +199,7 @@ async function reload() {
       const updated = validate(JSON.parse(raw));
       entries = updated;
       lastSnapshot = raw;
-      addOptions(topic,["全部專題",...new Set(["麵類","美國運通",...entries.flatMap(tags)])]);
+      addOptions(topic,["全部專題",...new Set(["大稻埕","麵類","美國運通",...entries.flatMap(tags)])]);
       renderCategories();
       renderStatuses();
       renderList();
