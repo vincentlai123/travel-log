@@ -2,8 +2,8 @@
 
 // 旅遊日誌 PWA service worker
 // 原則：places.json 永遠先抓網路最新版（協同寫入即時生效），沒網路才用快取。
-const CACHE = "travel-log-v3";
-const SHELL = ["./", "index.html", "viewer.css", "viewer.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "places.json"];
+const CACHE = "travel-log-v4";
+const SHELL = ["./", "index.html", "viewer.css", "viewer.js", "manifest.webmanifest", "icon-192.png?v=avatar1", "icon-512.png?v=avatar1", "apple-touch-icon.png?v=avatar1", "places.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
