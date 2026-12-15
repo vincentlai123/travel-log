@@ -1,0 +1,32 @@
+{
+  "name": "Vincent 旅遊日誌｜食衣住行育樂",
+  "short_name": "旅遊日誌",
+  "description": "Vincent 的食衣住行育樂收藏，隨時搜尋餐廳、住宿與景點。",
+  "lang": "zh-Hant",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#101412",
+  "theme_color": "#111513",
+  "icons": [
+    {
+      "src": "icon-avatar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
