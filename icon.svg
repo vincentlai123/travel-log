@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="旅遊日誌">
+  <rect width="512" height="512" fill="#101412"/>
+  <circle cx="256" cy="256" r="196" fill="#1b211d"/>
+  <path d="M256 108c-62 0-112 50-112 112 0 84 112 184 112 184s112-100 112-184c0-62-50-112-112-112z" fill="#c8dfaa"/>
+  <circle cx="256" cy="220" r="48" fill="#101412"/>
+  <circle cx="256" cy="220" r="20" fill="#f4f3ea"/>
+  <circle cx="150" cy="402" r="10" fill="#c8dfaa"/>
+  <circle cx="205" cy="422" r="10" fill="#c8dfaa" opacity=".65"/>
+  <circle cx="268" cy="430" r="10" fill="#c8dfaa" opacity=".4"/>
+</svg>

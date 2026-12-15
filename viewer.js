@@ -215,3 +215,29 @@ document.addEventListener("visibilitychange",reload);
 window.addEventListener("pageshow",reload);
 window.setInterval(reload,60000);
 reload();
+
+
+// PWA：離線快取與安裝提示。收藏資料仍以 GitHub 上的 places.json 為唯一來源，
+// Codex、Grok 或 Muse 寫入 main 後，這裡下次開啟（或每分鐘自動重讀）就會看到。
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* 離線功能失敗不影響線上使用 */ });
+  });
+}
+let installPrompt = null;
+const installButton = byId("install"), installHint = byId("install-hint");
+const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  if (!standalone) installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => null);
+  installPrompt = null;
+  installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => { installButton.hidden = true; installHint.hidden = true; });
+if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) installHint.hidden = false;

@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111513">
+  <meta name="description" content="Vincent 的食衣住行育樂收藏，隨時搜尋餐廳、住宿與景點。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="旅遊日誌">
   <meta name="referrer" content="no-referrer">
   <title>Vincent 旅遊日誌</title>
   <link rel="stylesheet" href="viewer.css">
@@ -11,7 +19,12 @@
 </head>
 <body>
   <main class="shell">
-    <header><h1><span lang="en">Vincent</span> 旅遊日誌</h1></header>
+    <header>
+      <h1><span lang="en">Vincent</span> 旅遊日誌</h1>
+      <p class="tagline">食衣住行育樂收藏</p>
+      <button id="install" type="button" hidden>安裝到主畫面</button>
+      <p id="install-hint" hidden>iPhone 安裝：點瀏覽器的「分享」，再選「加入主畫面」。</p>
+    </header>
     <section class="filters" aria-label="篩選收藏">
       <nav id="categories" aria-label="收藏類別"></nav>
       <div class="fields">
